@@ -124,6 +124,10 @@ namespace BicycleShop.Views
                 $"Найдено: {result.Count} из {_allProducts.Count}";
         }
 
+        /// <summary>Проверяет наличие каждого слова запроса среди текстовых характеристик товара.</summary>
+        /// <param name="product">Проверяемый товар.</param>
+        /// <param name="words">Отдельные слова поисковой строки.</param>
+        /// <returns>Истина, если совпадают все слова без учёта регистра.</returns>
         private bool MatchesSearch(Products product, string[] words)
         {
             string text = string.Join(" ",

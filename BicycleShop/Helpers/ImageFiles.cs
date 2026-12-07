@@ -26,6 +26,9 @@ namespace BicycleShop.Helpers
                 "pack://application:,,,/Resources/Images/picture.png", UriKind.Absolute));
         }
 
+        /// <summary>Загружает изображение в память, освобождая исходный файл после чтения.</summary>
+        /// <param name="path">Полный путь к файлу.</param>
+        /// <returns>Декодированное изображение.</returns>
         public static BitmapSource Read(string path)
         {
             // OnLoad позволяет закрыть поток сразу и не блокировать файл.
@@ -55,6 +58,9 @@ namespace BicycleShop.Helpers
             return Placeholder();
         }
 
+        /// <summary>Уменьшает изображение до границ 300 на 200 пикселей с сохранением пропорций.</summary>
+        /// <param name="source">Исходное изображение.</param>
+        /// <returns>Изображение, готовое к отображению и сохранению.</returns>
         public static BitmapSource Resize(BitmapSource source)
         {
             double scale = Math.Min(1.0,
@@ -67,6 +73,9 @@ namespace BicycleShop.Helpers
             return resized;
         }
 
+        /// <summary>Сохраняет фотографию JPEG в папке приложения под уникальным именем.</summary>
+        /// <param name="source">Изображение для сохранения.</param>
+        /// <returns>Имя файла для записи в базу данных.</returns>
         public static string Save(BitmapSource source)
         {
             Directory.CreateDirectory(Folder);
@@ -105,6 +114,9 @@ namespace BicycleShop.Helpers
         }
 
         // Старую фотографию удаляем только после записи БД и если она больше никому не нужна.
+        /// <summary>Удаляет фотографию, только если на неё больше не ссылаются товары.</summary>
+        /// <param name="fileName">Имя фотографии.</param>
+        /// <returns>Успех удаления либо отсутствие необходимости удалять файл.</returns>
         public static bool DeleteIfUnused(string fileName)
         {
             if (string.IsNullOrWhiteSpace(fileName))

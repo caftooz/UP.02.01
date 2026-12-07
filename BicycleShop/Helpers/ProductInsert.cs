@@ -8,6 +8,10 @@ namespace BicycleShop.Helpers
     {
         // В билете требуется MAX(Id)+1 даже после удаления последнего товара.
         // Сохраняем существующую IDENTITY-схему и EDMX, явно задавая ID только при вставке.
+        /// <summary>Вставляет товар с идентификатором, равным максимальному существующему ID плюс один.</summary>
+        /// <param name="context">Контекст для подключения к SQL Server.</param>
+        /// <param name="product">Проверенные данные нового товара.</param>
+        /// <remarks>Транзакция и блокировка защищают вычисление идентификатора от параллельной вставки.</remarks>
         public static void Save(BicycleShopEntities context, Products product)
         {
             var connection = (SqlConnection)context.Database.Connection;
