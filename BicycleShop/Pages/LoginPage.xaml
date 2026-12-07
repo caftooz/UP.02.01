@@ -1,0 +1,28 @@
+﻿<Page x:Class="BicycleShop.Views.LoginPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:BicycleShop.Views"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="LoginPage">
+
+    <Grid>
+        <StackPanel 
+            HorizontalAlignment="Center" 
+            VerticalAlignment="Center"
+            Width="300">
+            
+            <TextBlock Text="Логин"/>
+            <TextBox x:Name="LoginTextBox"/>
+            
+            <TextBlock Text="Пароль"/>
+            <PasswordBox x:Name="PasswordTextBox"/>
+            
+            <Button x:Name="LoginButton" Content="Войти" Click="LoginButton_Click"/>
+            <Button x:Name="GuestLoginButton" Content="Войти как гость" Click="GuestLoginButton_Click"/>
+            
+        </StackPanel>
+    </Grid>
+</Page>
