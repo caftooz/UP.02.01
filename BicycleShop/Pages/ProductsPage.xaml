@@ -33,25 +33,12 @@
 
             <StackPanel Grid.Column="1">
                 <TextBlock Text="Сортировка" Style="{StaticResource LabelTextBlockStyle}"/>
-                <ComboBox x:Name="SortComboBox" SelectedIndex="0">
-                    <ComboBoxItem Content="Без сортировки"/>
-                    <ComboBoxItem Content="Цена: по возрастанию"/>
-                    <ComboBoxItem Content="Цена: по убыванию"/>
-                    <ComboBoxItem Content="Количество: по возрастанию"/>
-                    <ComboBoxItem Content="Количество: по убыванию"/>
-                    <ComboBoxItem Content="Скидка: по возрастанию"/>
-                    <ComboBoxItem Content="Скидка: по убыванию"/>
-                </ComboBox>
+                <ComboBox x:Name="SortComboBox"/>
             </StackPanel>
 
             <StackPanel Grid.Column="2">
-                <TextBlock Text="Скидка" Style="{StaticResource LabelTextBlockStyle}"/>
-                <ComboBox x:Name="FilterComboBox" SelectedIndex="0">
-                    <ComboBoxItem Content="Все диапазоны"/>
-                    <ComboBoxItem Content="0–11,99%"/>
-                    <ComboBoxItem Content="12–18,99%"/>
-                    <ComboBoxItem Content="19% и более"/>
-                </ComboBox>
+                <TextBlock x:Name="FilterLabel" Text="Скидка" Style="{StaticResource LabelTextBlockStyle}"/>
+                <ComboBox x:Name="FilterComboBox"/>
             </StackPanel>
 
             <TextBlock Grid.Row="1" x:Name="ResultCountTextBlock"/>
@@ -82,11 +69,11 @@
 
                                     <DataTrigger Binding="{Binding HasLargeDiscount}" Value="True">
                                         <Setter Property="Background" Value="{StaticResource DiscountColor}"/>
-                                        <Setter Property="TextElement.Foreground" Value="White"/>
+                                        <Setter Property="TextElement.Foreground" Value="{StaticResource DiscountForeground}"/>
                                     </DataTrigger>
 
                                     <DataTrigger Binding="{Binding IsOutOfStock}" Value="True">
-                                        <Setter Property="Background" Value="Gray"/>
+                                        <Setter Property="Background" Value="{StaticResource OutOfStockColor}"/>
                                         <Setter Property="TextElement.Foreground" Value="Black"/>
                                     </DataTrigger>
 
@@ -108,9 +95,9 @@
                             <StackPanel Grid.Column="1">
 
                                 <TextBlock TextWrapping="Wrap">
-                                    <Run Text="{Binding Categories.Name}"/>
+                                    <Run Text="{Binding Categories.Name, Mode=OneWay}"/>
                                     <Run Text=" | "/>
-                                    <Run Text="{Binding Name}"/>
+                                    <Run Text="{Binding Name, Mode=OneWay}"/>
                                 </TextBlock>
                                 
                                 <TextBlock Text="{Binding Description}" TextWrapping="Wrap"/>
@@ -177,7 +164,7 @@
                                     <TextBlock Text="{Binding Units.Name}"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="Количество на складе "/>
+                                    <TextBlock Text="Количество на складе: "/>
                                     <TextBlock Text="{Binding Quantity}"/>
                                 </StackPanel>
                                 
