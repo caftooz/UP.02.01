@@ -23,12 +23,24 @@ internal static class Program
         }
 
         Console.OutputEncoding = Encoding.UTF8;
+        try
+        {
+            return Run(args);
+        }
+        catch (Exception exception)
+        {
+            Console.Error.WriteLine(exception);
+            return 1;
+        }
+    }
+
+    private static int Run(string[] args)
+    {
         var configuration = File.ReadAllLines(args[0]);
         var output = Directory.CreateDirectory(args[1]).FullName;
         Application.ResourceAssembly = typeof(App).Assembly;
         var app = new App();
         app.InitializeComponent();
-        app.StartupUri = null;
         app.ShutdownMode = ShutdownMode.OnExplicitShutdown;
         app.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() =>
         {
@@ -48,8 +60,7 @@ internal static class Program
 
     private static void CheckApplication(string[] configuration, string output)
     {
-        var window = new MainWindow();
-        window.Show();
+        var window = (MainWindow)Application.Current.MainWindow;
         WaitForLayout(window);
         var frame = Find<Frame>(window, "MainFrame");
         var login = (LoginPage)frame.Content;

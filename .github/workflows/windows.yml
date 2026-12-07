@@ -50,8 +50,12 @@ jobs:
           $program = Join-Path $PWD 'verification/bin/Release/net48/Verification.exe'
           $case = Join-Path $PWD 'verification/case.txt'
           $logs = Join-Path $output 'results.txt'
-          & $program $case $output 2>&1 | Tee-Object -FilePath $logs
-          if ($LASTEXITCODE -ne 0) { throw 'WPF smoke tests failed' }
+          $errors = Join-Path $output 'errors.txt'
+          $arguments = '"{0}" "{1}"' -f $case, $output
+          $process = Start-Process $program -ArgumentList $arguments -PassThru -RedirectStandardOutput $logs -RedirectStandardError $errors
+          if (!$process.WaitForExit(90000)) { $process.Kill(); throw 'WPF smoke tests timed out' }
+          Get-Content $logs, $errors -Encoding UTF8
+          if ($process.ExitCode -ne 0) { throw "WPF smoke tests failed ($($process.ExitCode))" }
       - uses: actions/upload-artifact@v4
         with:
           name: WPF-${{ github.ref_name }}
