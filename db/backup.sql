@@ -1,5 +1,5 @@
 ﻿-- Запустите в SSMS. Результат попадёт в каталог резервных копий экземпляра SQL Server.
--- Укажите свой номер рабочего места вместо 00. Новый файл должен иметь уникальное имя.
+-- Укажите свой номер рабочего места вместо 00. Если файл с таким именем существует, его набор резервных копий будет перезаписан.
 USE master;
 GO
 DECLARE @workplace nvarchar(10) = N'00';
@@ -9,7 +9,7 @@ DECLARE @separator nchar(1) = CASE WHEN CHARINDEX(N'\', @directory)>0 THEN N'\' 
 DECLARE @file nvarchar(4000) = @directory +
     CASE WHEN RIGHT(@directory, 1) IN (N'\', N'/') THEN N'' ELSE @separator END +
     N'user ' + @workplace + N'.bak';
-BACKUP DATABASE [BicycleShop] TO DISK = @file WITH COPY_ONLY, CHECKSUM, COMPRESSION;
+BACKUP DATABASE [BicycleShop] TO DISK = @file WITH COPY_ONLY, INIT, CHECKSUM;
 RESTORE VERIFYONLY FROM DISK = @file WITH CHECKSUM;
 SELECT @file AS [Файл резервной копии];
 GO
