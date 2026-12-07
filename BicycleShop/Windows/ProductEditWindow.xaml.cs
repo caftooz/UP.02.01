@@ -1,45 +1,54 @@
-﻿using System;
+using System;
+using System.Data.Entity;
+using System.Globalization;
 using System.Linq;
 using System.Windows;
+using System.Windows.Media.Imaging;
+using BicycleShop.Helpers;
+using Microsoft.Win32;
 
 namespace BicycleShop.Windows
 {
-    /// <summary>
-    /// Логика взаимодействия для ProductEditWindow.xaml
-    /// </summary>
     public partial class ProductEditWindow : Window
     {
         private readonly int? _productId;
-
+        private BitmapSource _pendingImage;
         private bool IsEditMode => _productId.HasValue;
 
         public ProductEditWindow(Products product = null)
         {
             InitializeComponent();
+            MaxHeight = SystemParameters.WorkArea.Height;
+            if (!SessionService.CanManageProducts)
+                throw new InvalidOperationException("Недостаточно прав.");
 
             _productId = product?.Id;
+            Title = IsEditMode ? "Редактирование товара" : "Добавление товара";
+            IdPanel.Visibility = IsEditMode ? Visibility.Visible : Visibility.Collapsed;
+            DeleteButton.Visibility = IsEditMode ? Visibility.Visible : Visibility.Collapsed;
 
-            Title = IsEditMode
-                ? "Редактирование товара"
-                : "Добавление товара";
-
-            IdPanel.Visibility = IsEditMode
-                ? Visibility.Visible
-                : Visibility.Collapsed;
-
-            DeleteButton.Visibility = IsEditMode
-                ? Visibility.Visible
-                : Visibility.Collapsed;
-
-            LoadDirectories();
-
-            if (IsEditMode)
+            using (var context = new BicycleShopEntities())
             {
-                LoadProduct(product);
+                CategoryComboBox.ItemsSource = context.Categories.AsNoTracking().ToList();
+                ManufacturerComboBox.ItemsSource = context.Manufacturers.AsNoTracking().ToList();
+                SupplierComboBox.ItemsSource = context.Suppliers.AsNoTracking().ToList();
+                UnitComboBox.ItemsSource = context.Units.AsNoTracking().ToList();
+
+                if (IsEditMode)
+                {
+                    var current = context.Products.AsNoTracking().FirstOrDefault(p => p.Id == _productId.Value);
+                    if (current == null)
+                        throw new InvalidOperationException("Товар больше не существует.");
+                    LoadProduct(current);
+                }
+                else
+                {
+                    PriceTextBox.Text = "0";
+                    QuantityTextBox.Text = "0";
+                    DiscountTextBox.Text = "0";
+                    ProductImage.Source = ImageFiles.Placeholder();
+                }
             }
-
-            DataContext = product ?? new Products();
-
         }
 
         private void LoadProduct(Products product)
@@ -51,181 +60,198 @@ namespace BicycleShop.Windows
             QuantityTextBox.Text = product.Quantity.ToString();
             DiscountTextBox.Text = product.Discount.ToString("F2");
             DescriptionTextBox.Text = product.Description;
-
             CategoryComboBox.SelectedValue = product.CategoryId;
             ManufacturerComboBox.SelectedValue = product.ManufacturerId;
             SupplierComboBox.SelectedValue = product.SupplierId;
             UnitComboBox.SelectedValue = product.UnitId;
+            ProductImage.Source = ImageFiles.LoadOrPlaceholder(product.ImagePath);
         }
 
-        private void LoadDirectories()
+        private void SelectImageButton_Click(object sender, RoutedEventArgs e)
         {
-            CategoryComboBox.ItemsSource = Core.Context.Categories.AsNoTracking().ToList();
-            ManufacturerComboBox.ItemsSource = Core.Context.Manufacturers.AsNoTracking().ToList();
-            SupplierComboBox.ItemsSource = Core.Context.Suppliers.AsNoTracking().ToList();
-            UnitComboBox.ItemsSource = Core.Context.Units.AsNoTracking().ToList();
+            if (!SessionService.CanManageProducts)
+                return;
+
+            var dialog = new OpenFileDialog
+            {
+                Title = "Выберите фотографию товара",
+                Filter = "Изображения (*.jpg;*.jpeg;*.png;*.bmp)|*.jpg;*.jpeg;*.png;*.bmp",
+                CheckFileExists = true
+            };
+
+            if (dialog.ShowDialog(this) != true)
+                return;
+            try
+            {
+                var image = ImageFiles.Resize(ImageFiles.Read(dialog.FileName));
+                _pendingImage = image;
+                ProductImage.Source = image;
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(ex);
+                Warn("Не удалось открыть изображение. Выберите исправный файл JPEG, PNG или BMP.");
+            }
+        }
+
+        private void Warn(string message)
+        {
+            MessageBox.Show(this, message, "Предупреждение", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+
+        private void Error(string message, Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine(ex);
+            MessageBox.Show(this, message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+
+        private static bool TryAmount(string text, out decimal amount)
+        {
+            const NumberStyles style = NumberStyles.AllowLeadingWhite |
+                NumberStyles.AllowTrailingWhite | NumberStyles.AllowLeadingSign |
+                NumberStyles.AllowDecimalPoint;
+            return (decimal.TryParse(text, style, CultureInfo.CurrentCulture, out amount) ||
+                    decimal.TryParse(text, style, CultureInfo.InvariantCulture, out amount) ||
+                    decimal.TryParse(text, style, CultureInfo.GetCultureInfo("ru-RU"), out amount)) &&
+                   decimal.Round(amount, 2) == amount;
         }
 
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
             if (!SessionService.CanManageProducts)
+                return;
+
+            string article = ArticleTextBox.Text.Trim();
+            string name = NameTextBox.Text.Trim();
+            if (article.Length == 0 || article.Length > 20 || name.Length == 0 || name.Length > 255)
             {
+                Warn("Введите артикул (до 20 символов) и название (до 255 символов).");
                 return;
             }
-            if (string.IsNullOrWhiteSpace(NameTextBox.Text) || string.IsNullOrWhiteSpace(ArticleTextBox.Text))
+            if (!TryAmount(PriceTextBox.Text, out decimal price) || price < 0 || price > 99999999.99m)
             {
-                MessageBox.Show(
-                    "Введите название и артикул товара.",
-                    "Предупреждение",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
-
-                return;
-            }
-            if (!decimal.TryParse(PriceTextBox.Text, out decimal price) || price < 0)
-            {
-                MessageBox.Show(
-                    "Введите корректную неотрицательную цену.",
-                    "Предупреждение",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
-
+                Warn("Введите неотрицательную цену, не более 99 999 999,99, с точностью до сотых.");
                 return;
             }
             if (!int.TryParse(QuantityTextBox.Text, out int quantity) || quantity < 0)
             {
-                MessageBox.Show(
-                    "Введите корректное неотрицательное количество.",
-                    "Предупреждение",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
-
+                Warn("Введите целое неотрицательное количество.");
                 return;
             }
-            if (!decimal.TryParse(DiscountTextBox.Text, out decimal discount) || discount < 0 || discount > 100)
+            if (!TryAmount(DiscountTextBox.Text, out decimal discount) || discount < 0 || discount > 100)
             {
-                MessageBox.Show(
-                    "Введите корректную неотрицательную скидку (0-100).",
-                    "Предупреждение",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
-
+                Warn("Введите скидку от 0 до 100% с точностью до сотых.");
                 return;
             }
-            if (CategoryComboBox.SelectedItem == null ||
-                ManufacturerComboBox.SelectedItem == null ||
-                SupplierComboBox.SelectedItem == null ||
-                UnitComboBox.SelectedItem == null)
+            if (CategoryComboBox.SelectedValue == null || ManufacturerComboBox.SelectedValue == null ||
+                SupplierComboBox.SelectedValue == null || UnitComboBox.SelectedValue == null)
             {
-                MessageBox.Show(
-                    "Заполните все выпадающие списки.",
-                    "Предупреждение",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
-
+                Warn("Выберите категорию, производителя, поставщика и единицу измерения.");
                 return;
             }
 
+            string newImage = null;
+            string oldImage = null;
             try
             {
                 using (var context = new BicycleShopEntities())
                 {
-                    Products product;
-
-                    if (IsEditMode)
+                    var product = IsEditMode
+                        ? context.Products.FirstOrDefault(p => p.Id == _productId.Value)
+                        : new Products();
+                    if (product == null)
                     {
-                        product = context.Products
-                            .FirstOrDefault(p => p.Id == _productId.Value);
-
-                        if (product == null)
-                        {
-                            MessageBox.Show("Товар больше не существует.");
-                            return;
-                        }
-                    }
-                    else
-                    {
-                        product = new Products();
-                        context.Products.Add(product);
+                        Warn("Товар больше не существует.");
+                        return;
                     }
 
-                    string article = ArticleTextBox.Text.Trim();
-
-                    bool articleExists = context.Products.Any(p =>
-                        p.Article == article &&
-                        p.Id != (_productId ?? 0));
-
-                    if (articleExists)
+                    int existingId = _productId ?? 0;
+                    if (context.Products.Any(p => p.Article == article && p.Id != existingId))
                     {
-                        MessageBox.Show("Товар с таким артикулом уже существует.");
+                        Warn("Товар с таким артикулом уже существует.");
                         return;
                     }
 
                     product.Article = article;
-
-                    product.Name = NameTextBox.Text.Trim();
+                    product.Name = name;
                     product.Description = DescriptionTextBox.Text.Trim();
                     product.Price = price;
                     product.Quantity = quantity;
                     product.Discount = discount;
-
                     product.CategoryId = (int)CategoryComboBox.SelectedValue;
                     product.ManufacturerId = (int)ManufacturerComboBox.SelectedValue;
                     product.SupplierId = (int)SupplierComboBox.SelectedValue;
                     product.UnitId = (int)UnitComboBox.SelectedValue;
 
-                    context.SaveChanges();
-                }
+                    // До сохранения формы выбранное фото существует только в памяти.
+                    if (_pendingImage != null)
+                    {
+                        oldImage = product.ImagePath;
+                        newImage = ImageFiles.Save(_pendingImage);
+                        product.ImagePath = newImage;
+                    }
 
-                DialogResult = true;
+                    if (IsEditMode)
+                        context.SaveChanges();
+                    else
+                        ProductInsert.Save(context, product);
+                }
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex);
-
-                MessageBox.Show(
-                    "Не удалось сохранить товар. Проверьте введённые данные.",
-                    "Ошибка",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
+                // Проверяем ссылку в БД, прежде чем удалить файл при неопределённом результате записи.
+                ImageFiles.DeleteIfUnused(newImage);
+                Error("Не удалось сохранить товар. Проверьте данные и подключение к БД.", ex);
+                return;
             }
+
+            if (newImage != null && !ImageFiles.DeleteIfUnused(oldImage))
+                Warn("Товар сохранён, но старую фотографию удалить не удалось.");
+
+            DialogResult = true;
         }
 
         private void DeleteButton_Click(object sender, RoutedEventArgs e)
         {
-            bool hasOrders = Core.Context.OrderProducts.Any(op => op.ProductId == _productId.Value);
-
-            if (hasOrders)
-            {
-                MessageBox.Show(
-                    "Невозможно удалить товар, так как он используется в заказах.",
-                    "Ошибка",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
+            if (!SessionService.CanManageProducts || !IsEditMode)
                 return;
-            }
 
-            MessageBoxResult result = MessageBox.Show(
-                "Вы действительно хотите удалить этот товар?",
-                "Подтверждение удаления",
-                MessageBoxButton.YesNo,
-                MessageBoxImage.Warning,
-                MessageBoxResult.No);
-
-            if (result != MessageBoxResult.Yes)
+            string oldImage = null;
+            try
             {
-                return;
-            }
-
-            using (var context = new BicycleShopEntities())
-            {
-                var product = context.Products.FirstOrDefault(p => p.Id == _productId.Value);
-                if (product != null)
+                using (var context = new BicycleShopEntities())
                 {
+                    var product = context.Products.FirstOrDefault(p => p.Id == _productId.Value);
+                    if (product == null)
+                    {
+                        Warn("Товар уже удалён.");
+                        DialogResult = true;
+                        return;
+                    }
+
+                    if (context.OrderProducts.Any(op => op.ProductId == product.Id))
+                    {
+                        Warn("Нельзя удалить товар, который присутствует в заказах.");
+                        return;
+                    }
+                    if (MessageBox.Show(this, "Вы действительно хотите удалить этот товар?",
+                        "Подтверждение удаления", MessageBoxButton.YesNo,
+                        MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
+                        return;
+
+                    oldImage = product.ImagePath;
                     context.Products.Remove(product);
                     context.SaveChanges();
                 }
             }
+            catch (Exception ex)
+            {
+                Error("Не удалось удалить товар. Проверьте подключение и наличие связанных заказов.", ex);
+                return;
+            }
+
+            if (!ImageFiles.DeleteIfUnused(oldImage))
+                Warn("Товар удалён, но его фотографию удалить не удалось.");
 
             DialogResult = true;
         }

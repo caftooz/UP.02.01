@@ -11,6 +11,7 @@ namespace BicycleShop
         public static bool CanManageProducts => IsAdmin;
         public static bool CanFilterProducts => IsAdmin || IsManager;
         public static bool CanViewOrders => IsAdmin || IsManager;
+        public static bool CanManageOrders => IsAdmin;
 
         public static event Action OnLoggedIn;
 

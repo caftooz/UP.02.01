@@ -1,0 +1,128 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+
+namespace BicycleShop.Helpers
+{
+    internal static class ImageFiles
+    {
+        private static string Folder => Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images");
+
+        private static string GetPath(string fileName)
+        {
+            if (string.IsNullOrWhiteSpace(fileName) ||
+                fileName != Path.GetFileName(fileName) ||
+                fileName == "." || fileName == "..")
+                throw new ArgumentException("Некорректное имя фотографии.");
+
+            return Path.Combine(Folder, fileName);
+        }
+
+        public static BitmapImage Placeholder()
+        {
+            return new BitmapImage(new Uri(
+                "pack://application:,,,/Resources/Images/picture.png", UriKind.Absolute));
+        }
+
+        public static BitmapSource Read(string path)
+        {
+            // OnLoad позволяет закрыть поток сразу и не блокировать файл.
+            using (var stream = File.OpenRead(path))
+            {
+                var image = new BitmapImage();
+                image.BeginInit();
+                image.CacheOption = BitmapCacheOption.OnLoad;
+                image.StreamSource = stream;
+                image.EndInit();
+                image.Freeze();
+                return image;
+            }
+        }
+
+        public static BitmapSource LoadOrPlaceholder(string fileName)
+        {
+            try
+            {
+                if (!string.IsNullOrWhiteSpace(fileName))
+                    return Read(GetPath(fileName));
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(ex);
+            }
+            return Placeholder();
+        }
+
+        public static BitmapSource Resize(BitmapSource source)
+        {
+            double scale = Math.Min(1.0,
+                Math.Min(300.0 / source.PixelWidth, 200.0 / source.PixelHeight));
+            if (scale == 1.0)
+                return source;
+
+            var resized = new TransformedBitmap(source, new ScaleTransform(scale, scale));
+            resized.Freeze();
+            return resized;
+        }
+
+        public static string Save(BitmapSource source)
+        {
+            Directory.CreateDirectory(Folder);
+            string fileName = Guid.NewGuid().ToString("N") + ".jpg";
+            string path = GetPath(fileName);
+
+            try
+            {
+                var encoder = new JpegBitmapEncoder { QualityLevel = 90 };
+                encoder.Frames.Add(BitmapFrame.Create(Resize(source)));
+                using (var stream = new FileStream(path, FileMode.CreateNew, FileAccess.Write))
+                    encoder.Save(stream);
+                return fileName;
+            }
+            catch
+            {
+                DeleteFile(fileName);
+                throw;
+            }
+        }
+
+        public static bool DeleteFile(string fileName)
+        {
+            if (string.IsNullOrWhiteSpace(fileName))
+                return true;
+            try
+            {
+                File.Delete(GetPath(fileName));
+                return true;
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(ex);
+                return false;
+            }
+        }
+
+        // Старую фотографию удаляем только после записи БД и если она больше никому не нужна.
+        public static bool DeleteIfUnused(string fileName)
+        {
+            if (string.IsNullOrWhiteSpace(fileName))
+                return true;
+            try
+            {
+                using (var context = new BicycleShopEntities())
+                {
+                    if (context.Products.Any(p => p.ImagePath == fileName))
+                        return true;
+                }
+                return DeleteFile(fileName);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(ex);
+                return false;
+            }
+        }
+    }
+}

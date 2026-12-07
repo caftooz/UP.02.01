@@ -143,42 +143,32 @@ namespace BicycleShop.Views
         private void ProductCard_Click(object sender, MouseButtonEventArgs e)
         {
             if (!SessionService.CanManageProducts)
-            {
                 return;
-            }
-
             var product = (sender as FrameworkElement)?.DataContext as Products;
-
-            if (product == null)
-            {
-                return;
-            }
-
-            var window = new ProductEditWindow(product);
-
-            window.Owner = Window.GetWindow(this);
-
-            if (window.ShowDialog() == true)
-            {
-                LoadProducts();
-            }
+            if (product != null)
+                OpenEditor(product);
         }
 
         private void AddProductButton_Click(object sender, RoutedEventArgs e)
         {
+            OpenEditor(null);
+        }
+
+        private void OpenEditor(Products product)
+        {
             if (!SessionService.CanManageProducts)
-            {
                 return;
+            try
+            {
+                var window = new ProductEditWindow(product) { Owner = Window.GetWindow(this) };
+                if (window.ShowDialog() == true)
+                    LoadProducts();
             }
-
-            var window = new ProductEditWindow()
+            catch (Exception ex)
             {
-                Owner = Window.GetWindow(this)
-            };
-
-            if (window.ShowDialog() == true)
-            {
-                LoadProducts();
+                System.Diagnostics.Debug.WriteLine(ex);
+                MessageBox.Show("Не удалось открыть форму товара. Проверьте подключение к БД.",
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }

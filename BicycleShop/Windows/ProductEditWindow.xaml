@@ -5,7 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BicycleShop.Windows"
         mc:Ignorable="d"
-        Title="ProductEditWindow" Height="850" Width="800">
+        Title="Редактирование товара" Height="740" Width="800"
+        WindowStartupLocation="CenterOwner" Icon="/Resources/Images/icon.ico">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
     <Grid Margin="15">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -24,14 +26,11 @@
             <StackPanel Grid.Column="0" Margin="0,0,10,0">
                 <Border Height="180" Background="#ECECEC">
                     <Image x:Name="ProductImage"
-                       Source="{Binding ImagePath,
-                                Converter={StaticResource ImagePathConverter},
-                                Mode=OneWay}"
-                        Stretch="Uniform"/>
+                       Stretch="Uniform"/>
                 </Border>
 
                 <Button x:Name="SelectImageButton"
-                    Content="Выбрать фото"
+                    Content="Выбрать фото" Click="SelectImageButton_Click"
                     Margin="0,10,0,0"/>
             </StackPanel>
 
@@ -45,10 +44,10 @@
                 </StackPanel>
 
                 <TextBlock Text="Артикул" Style="{StaticResource LabelTextBlockStyle}"/>
-                <TextBox x:Name="ArticleTextBox"/>
+                <TextBox x:Name="ArticleTextBox" MaxLength="20"/>
 
                 <TextBlock Text="Наименование" Style="{StaticResource LabelTextBlockStyle}"/>
-                <TextBox x:Name="NameTextBox"/>
+                <TextBox x:Name="NameTextBox" MaxLength="255"/>
 
                 <TextBlock Text="Категория" Style="{StaticResource LabelTextBlockStyle}"/>
                 <ComboBox x:Name="CategoryComboBox"
@@ -150,4 +149,5 @@
             </StackPanel>
         </Grid>
     </Grid>
+    </ScrollViewer>
 </Window>
