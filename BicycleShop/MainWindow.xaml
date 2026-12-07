@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BicycleShop"
+        Icon="/Resources/Images/icon.ico"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
@@ -14,18 +15,27 @@
 
         <DockPanel x:Name="NavigationPanel"
                    LastChildFill="False"
+                   Background="{StaticResource SecondaryColor}"
                    Visibility="Collapsed">
             
             <StackPanel DockPanel.Dock="Left"
                     Orientation="Horizontal">
 
+                <Image Source="/Resources/Images/icon.png"
+                       Width="40"
+                       Height="40"
+                       Stretch="Uniform"
+                       Margin="10"/>
+
                 <Button x:Name="ProductsButton"
                     Content="Товары"
-                    Click="ProductsButton_Click"/>
+                    Click="ProductsButton_Click"
+                        Style="{StaticResource AccentButtonStyle}"/>
 
                 <Button x:Name="OrdersButton"
                     Content="Заказы"
-                    Click="OrdersButton_Click"/>
+                    Click="OrdersButton_Click"
+                    Style="{StaticResource AccentButtonStyle}"/>
 
             </StackPanel>
 
@@ -33,11 +43,14 @@
                     Orientation="Horizontal">
 
                 <TextBlock x:Name="FullNameTextBlock"
-                       VerticalAlignment="Center"/>
+                       VerticalAlignment="Center"
+                       Foreground="White"
+                       Margin="10,0"/>
 
                 <Button x:Name="LogoutButton"
                     Content="Выйти"
-                    Click="LogoutButton_Click"/>
+                    Click="LogoutButton_Click"
+                    Style="{StaticResource AccentButtonStyle}"/>
 
             </StackPanel>
 

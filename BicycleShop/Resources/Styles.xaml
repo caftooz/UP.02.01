@@ -20,16 +20,31 @@
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="Cursor" Value="Hand"/>
 
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.5"/>
+                <Setter Property="Cursor" Value="Arrow"/>
+            </Trigger>
+        </Style.Triggers>
+
     </Style>
     
     <Style TargetType="TextBlock">
 
         <Setter Property="FontFamily" Value="{StaticResource MainFont}"/>
         <Setter Property="FontSize" Value="12"/>
+
+    </Style>
+
+    <Style x:Key="LabelTextBlockStyle" TargetType="TextBlock">
+
+        <Setter Property="FontFamily" Value="{StaticResource MainFont}"/>
+        <Setter Property="FontSize" Value="12"/>
         <Setter Property="Margin" Value="5"/>
 
     </Style>
-    
+
+
     <Style TargetType="TextBox">
 
         <Setter Property="FontFamily" Value="{StaticResource MainFont}"/>

@@ -20,10 +20,10 @@
                    Stretch="Uniform"
                    Margin="10"/>
 
-            <TextBlock Text="Логин"/>
+            <TextBlock Text="Логин" Style="{StaticResource LabelTextBlockStyle}"/>
             <TextBox x:Name="LoginTextBox"/>
             
-            <TextBlock Text="Пароль"/>
+            <TextBlock Text="Пароль" Style="{StaticResource LabelTextBlockStyle}"/>
             <PasswordBox x:Name="PasswordTextBox"/>
             
             <Button x:Name="LoginButton" Content="Войти" Click="LoginButton_Click" Style="{StaticResource AccentButtonStyle}"/>
