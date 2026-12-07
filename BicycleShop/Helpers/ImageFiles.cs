@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Linq;
 using System.Windows.Media;
@@ -23,7 +23,7 @@ namespace BicycleShop.Helpers
         public static BitmapImage Placeholder()
         {
             return new BitmapImage(new Uri(
-                "pack://application:,,,/Resources/Images/picture.png", UriKind.Absolute));
+                "pack://application:,,,/BicycleShop;component/Resources/Images/picture.png", UriKind.Absolute));
         }
 
         /// <summary>Загружает изображение в память, освобождая исходный файл после чтения.</summary>

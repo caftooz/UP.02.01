@@ -38,7 +38,6 @@ internal static class Program
     {
         var configuration = File.ReadAllLines(args[0]);
         var output = Directory.CreateDirectory(args[1]).FullName;
-        Application.ResourceAssembly = typeof(App).Assembly;
         var app = new App();
         app.InitializeComponent();
         app.ShutdownMode = ShutdownMode.OnExplicitShutdown;

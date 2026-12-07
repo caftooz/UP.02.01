@@ -53,6 +53,7 @@ jobs:
           $errors = Join-Path $output 'errors.txt'
           $arguments = '"{0}" "{1}"' -f $case, $output
           $process = Start-Process $program -ArgumentList $arguments -PassThru -RedirectStandardOutput $logs -RedirectStandardError $errors
+          $null = $process.Handle
           if (!$process.WaitForExit(90000)) { $process.Kill(); throw 'WPF smoke tests timed out' }
           Get-Content $logs, $errors -Encoding UTF8
           if ($process.ExitCode -ne 0) { throw "WPF smoke tests failed ($($process.ExitCode))" }
