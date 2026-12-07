@@ -13,7 +13,7 @@
         <ListView x:Name="ProductListView"
                   ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                   ScrollViewer.CanContentScroll="False"
-                  d:ItemsSource="{d:SampleData ItemCount=5}">
+                  HorizontalContentAlignment="Stretch">
 
             <ListView.ItemTemplate>
                 <DataTemplate>
@@ -144,13 +144,6 @@
 
                 </DataTemplate>
             </ListView.ItemTemplate>
-
-            <ListView.ItemContainerStyle>
-                <Style TargetType="ListViewItem">
-                    <Setter Property="HorizontalAlignment" Value="Stretch"/>
-                    <Setter Property="Padding" Value="0"/>
-                </Style>
-            </ListView.ItemContainerStyle>
             
         </ListView>
         
