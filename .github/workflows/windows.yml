@@ -54,7 +54,11 @@ jobs:
           $arguments = '"{0}" "{1}"' -f $case, $output
           $process = Start-Process $program -ArgumentList $arguments -PassThru -RedirectStandardOutput $logs -RedirectStandardError $errors
           $null = $process.Handle
-          if (!$process.WaitForExit(90000)) { $process.Kill(); throw 'WPF smoke tests timed out' }
+          if (!$process.WaitForExit(90000)) {
+            $process.Kill()
+            Get-Content $logs, $errors -Encoding UTF8
+            throw 'WPF smoke tests timed out'
+          }
           Get-Content $logs, $errors -Encoding UTF8
           if ($process.ExitCode -ne 0) { throw "WPF smoke tests failed ($($process.ExitCode))" }
       - uses: actions/upload-artifact@v4
