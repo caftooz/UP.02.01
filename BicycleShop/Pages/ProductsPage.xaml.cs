@@ -1,9 +1,11 @@
-﻿using System;
+﻿using BicycleShop.Windows;
+using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace BicycleShop.Views
 {
@@ -16,6 +18,7 @@ namespace BicycleShop.Views
             InitializeComponent();
 
             FiltersPanel.Visibility = SessionService.CanFilterProducts ? Visibility.Visible : Visibility.Collapsed;
+            AddProductButton.Visibility = SessionService.CanManageProducts ? Visibility.Visible : Visibility.Collapsed;
 
             SearchTextBox.TextChanged += Filters_Changed;
             SortComboBox.SelectionChanged += Filters_Changed;
@@ -137,7 +140,46 @@ namespace BicycleShop.Views
                     word,
                     StringComparison.OrdinalIgnoreCase) >= 0);
         }
+        private void ProductCard_Click(object sender, MouseButtonEventArgs e)
+        {
+            if (!SessionService.CanManageProducts)
+            {
+                return;
+            }
 
+            var product = (sender as FrameworkElement)?.DataContext as Products;
 
+            if (product == null)
+            {
+                return;
+            }
+
+            var window = new ProductEditWindow(product);
+
+            window.Owner = Window.GetWindow(this);
+
+            if (window.ShowDialog() == true)
+            {
+                LoadProducts();
+            }
+        }
+
+        private void AddProductButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (!SessionService.CanManageProducts)
+            {
+                return;
+            }
+
+            var window = new ProductEditWindow()
+            {
+                Owner = Window.GetWindow(this)
+            };
+
+            if (window.ShowDialog() == true)
+            {
+                LoadProducts();
+            }
+        }
     }
 }

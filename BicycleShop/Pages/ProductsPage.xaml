@@ -11,6 +11,7 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
@@ -46,7 +47,7 @@
             <StackPanel Grid.Column="2">
                 <TextBlock Text="Скидка" Style="{StaticResource LabelTextBlockStyle}"/>
                 <ComboBox x:Name="FilterComboBox" SelectedIndex="0">
-                    <ComboBoxItem Content="Все диапозоны"/>
+                    <ComboBoxItem Content="Все диапазоны"/>
                     <ComboBoxItem Content="0-11.99%"/>
                     <ComboBoxItem Content="12-18.99%"/>
                     <ComboBoxItem Content="19% и более"/>
@@ -56,9 +57,11 @@
             <TextBlock Grid.Row="1" x:Name="ResultCountTextBlock"/>
 
         </Grid>
-        
+
+        <Button Grid.Row="1" Content="Добавить товар" x:Name="AddProductButton" Click="AddProductButton_Click"/>
+
         <ListView x:Name="ProductListView"
-                  Grid.Row="1"
+                  Grid.Row="2"
                   ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                   ScrollViewer.CanContentScroll="False"
                   HorizontalContentAlignment="Stretch">
@@ -68,7 +71,7 @@
 
 
                     <Border BorderBrush="Black" BorderThickness="1"
-                            Padding="10" Margin="5">
+                            Padding="10" Margin="5" MouseLeftButtonUp="ProductCard_Click">
 
                         <Border.Style>
                             <Style TargetType="Border">

@@ -1,0 +1,153 @@
+﻿<Window x:Class="BicycleShop.Windows.ProductEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BicycleShop.Windows"
+        mc:Ignorable="d"
+        Title="ProductEditWindow" Height="850" Width="800">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="7*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                <Border Height="180" Background="#ECECEC">
+                    <Image x:Name="ProductImage"
+                       Source="{Binding ImagePath,
+                                Converter={StaticResource ImagePathConverter},
+                                Mode=OneWay}"
+                        Stretch="Uniform"/>
+                </Border>
+
+                <Button x:Name="SelectImageButton"
+                    Content="Выбрать фото"
+                    Margin="0,10,0,0"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+
+                <StackPanel x:Name="IdPanel">
+                    <TextBlock Text="ID" Style="{StaticResource LabelTextBlockStyle}"/>
+
+                    <TextBox x:Name="IdTextBox"
+                         IsReadOnly="True"/>
+                </StackPanel>
+
+                <TextBlock Text="Артикул" Style="{StaticResource LabelTextBlockStyle}"/>
+                <TextBox x:Name="ArticleTextBox"/>
+
+                <TextBlock Text="Наименование" Style="{StaticResource LabelTextBlockStyle}"/>
+                <TextBox x:Name="NameTextBox"/>
+
+                <TextBlock Text="Категория" Style="{StaticResource LabelTextBlockStyle}"/>
+                <ComboBox x:Name="CategoryComboBox"
+                    DisplayMemberPath="Name"
+                    SelectedValuePath="Id"/>
+
+                <TextBlock Text="Производитель" Style="{StaticResource LabelTextBlockStyle}"/>
+                <ComboBox x:Name="ManufacturerComboBox"
+                    DisplayMemberPath="Name"
+                    SelectedValuePath="Id" />
+
+                <TextBlock Text="Поставщик" Style="{StaticResource LabelTextBlockStyle}"/>
+                <ComboBox x:Name="SupplierComboBox"
+                    DisplayMemberPath="Name"
+                    SelectedValuePath="Id"/>
+
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                <TextBlock Text="Цена" Style="{StaticResource LabelTextBlockStyle}"/>
+                <TextBox x:Name="PriceTextBox"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                <TextBlock Text="Количество" Style="{StaticResource LabelTextBlockStyle}"/>
+                <TextBox x:Name="QuantityTextBox"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                <TextBlock Text="Скидка (%)" Style="{StaticResource LabelTextBlockStyle}"/>
+                <TextBox x:Name="DiscountTextBox"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                <TextBlock Text="Единица измерения" Style="{StaticResource LabelTextBlockStyle}"/>
+                <ComboBox x:Name="UnitComboBox"
+                    DisplayMemberPath="Name"
+                    SelectedValuePath="Id"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="3" Margin="0,0,0,10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0"
+                   Text="Описание товара" Style="{StaticResource LabelTextBlockStyle}"/>
+
+            <TextBox Grid.Row="1"
+                 x:Name="DescriptionTextBox"
+                 Height="Auto"
+                 MinHeight="60"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 VerticalContentAlignment="Top"
+                 VerticalScrollBarVisibility="Auto"/>
+        </Grid>
+
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0"
+                x:Name="DeleteButton"
+                Content="Удалить"
+                HorizontalAlignment="Left"
+                Background="Transparent"
+                Foreground="Red"
+                BorderBrush="Red"
+                BorderThickness="1" Click="DeleteButton_Click"/>
+
+            <StackPanel Grid.Column="1"
+                    Orientation="Horizontal">
+
+                <Button x:Name="CancelButton"
+                    Content="Отмена" Click="CancelButton_Click"/>
+                <Button x:Name="SaveButton"
+                    Content="Сохранить"
+                    Style="{StaticResource AccentButtonStyle}" Click="SaveButton_Click"/>
+
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
