@@ -12,7 +12,7 @@ namespace BicycleShop
         public static bool CanFilterProducts => IsAdmin || IsManager;
         public static bool CanViewOrders => IsAdmin || IsManager;
 
-        public static event Action OnLogined;
+        public static event Action OnLoggedIn;
 
         public static void Logout()
         {
@@ -21,7 +21,7 @@ namespace BicycleShop
         public static void Login(Users user)
         {
             CurrentUser = user;
-            OnLogined?.Invoke();
+            OnLoggedIn?.Invoke();
         }
     }
 }

@@ -1,5 +1,7 @@
 ﻿using BicycleShop.Views;
+using System;
 using System.Windows;
+using System.Windows.Controls;
 
 namespace BicycleShop
 {
@@ -11,10 +13,15 @@ namespace BicycleShop
             InitializeComponent();
 
             MainFrame.Navigate(new LoginPage());
-            SessionService.OnLogined += SessionService_OnLogined;
+            SessionService.OnLoggedIn += SessionService_OnLoggedIn;
+        }
+        protected override void OnClosed(EventArgs e)
+        {
+            SessionService.OnLoggedIn -= SessionService_OnLoggedIn;
+            base.OnClosed(e);
         }
 
-        private void SessionService_OnLogined()
+        private void SessionService_OnLoggedIn()
         {
             FullNameTextBlock.Text = SessionService.CurrentUser?.FullName ?? "Гость";
 
@@ -30,6 +37,11 @@ namespace BicycleShop
             while (MainFrame.CanGoBack)
             {
                 MainFrame.RemoveBackEntry();
+            }
+
+            if (e.Content is Page page)
+            {
+                Title = $"Bicycle Shop - {page.Title}";
             }
         }
 

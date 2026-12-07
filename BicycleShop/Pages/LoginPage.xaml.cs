@@ -1,4 +1,5 @@
-﻿using System.Data.Entity;
+﻿using System;
+using System.Data.Entity;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -27,14 +28,31 @@ namespace BicycleShop.Views
                 return;
             }
 
-            var user = Core.Context.Users.Include(u => u.Roles).FirstOrDefault(u => u.Login == login && u.Password == password);
-            if (user == null)
+            try
             {
-                MessageBox.Show("Неверный логин или пароль.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
 
-            SessionService.Login(user);
+                var user = Core.Context.Users.AsNoTracking()
+                                             .Include(u => u.Roles)
+                                             .FirstOrDefault(u => u.Login == login);
+
+                if (user == null || user.Password != password)
+                {
+                    MessageBox.Show("Неверный логин или пароль.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                    return;
+                }
+
+                SessionService.Login(user);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(ex);
+
+                MessageBox.Show(
+                    "Не удалось выполнить вход. Проверьте подключение к базе данных.",
+                    "Ошибка",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
         }
 
         private void GuestLoginButton_Click(object sender, RoutedEventArgs e)
