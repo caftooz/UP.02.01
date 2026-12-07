@@ -28,9 +28,10 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          & sqllocaldb start MSSQLLocalDB
+          $instance = 'UP_${{ github.run_id }}_${{ github.run_attempt }}'
+          & sqllocaldb create $instance -s
           if ($LASTEXITCODE -ne 0) { throw 'LocalDB did not start' }
-          $connection = New-Object System.Data.SqlClient.SqlConnection 'Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Connect Timeout=30;'
+          $connection = New-Object System.Data.SqlClient.SqlConnection "Server=(localdb)\$instance;Integrated Security=true;Connect Timeout=30;"
           try {
             $connection.Open()
             $setup = Get-Content db/schema.sql -Raw -Encoding UTF8
@@ -48,6 +49,8 @@ jobs:
           $output = Join-Path $PWD 'evidence'
           New-Item -ItemType Directory $output -Force | Out-Null
           $program = Join-Path $PWD 'verification/bin/Release/net48/Verification.exe'
+          $config = "$program.config"
+          (Get-Content $config -Raw).Replace('MSSQLLocalDB', $instance) | Set-Content $config -Encoding UTF8
           $case = Join-Path $PWD 'verification/case.txt'
           $logs = Join-Path $output 'results.txt'
           $errors = Join-Path $output 'errors.txt'
