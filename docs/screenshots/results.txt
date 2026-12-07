@@ -1,0 +1,40 @@
+PASS Catalog opened
+PASS Catalog filtering permission
+PASS Orders access permission
+PASS Add product permission
+PASS Database products loaded
+PASS Guest identity
+PASS Logout returns to login
+PASS Credentials accepted for requested demo role
+PASS Catalog opened
+PASS Catalog filtering permission
+PASS Orders access permission
+PASS Add product permission
+PASS Database products loaded
+PASS Client name displayed
+PASS Logout returns to login
+PASS Credentials accepted for requested demo role
+PASS Catalog opened
+PASS Catalog filtering permission
+PASS Orders access permission
+PASS Add product permission
+PASS Database products loaded
+PASS Configured filter found
+PASS Search and filter combined
+PASS Sort preserved through filtering
+PASS Filter reset
+PASS Read-only manager orders
+PASS Logout returns to login
+PASS Credentials accepted for requested demo role
+PASS Catalog opened
+PASS Catalog filtering permission
+PASS Orders access permission
+PASS Add product permission
+PASS Database products loaded
+PASS Product ID is read-only
+PASS Product editor displays database record
+PASS Product category loaded
+PASS Administrator add order permission
+PASS Order lines loaded
+PASS Order status loaded
+PASS Logout returns to login
