@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:BicycleShop.Windows"
         mc:Ignorable="d"
         Title="Редактирование товара" Height="740" Width="800"
-        WindowStartupLocation="CenterOwner" Icon="/Resources/Images/icon.ico">
+        WindowStartupLocation="CenterOwner" Icon="/BicycleShop;component/Resources/Images/icon.ico">
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
     <Grid Margin="15">
         <Grid.RowDefinitions>

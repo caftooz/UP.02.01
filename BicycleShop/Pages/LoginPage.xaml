@@ -14,7 +14,7 @@
             VerticalAlignment="Center"
             Width="300">
 
-            <Image Source="/Resources/Images/icon.png"
+            <Image Source="/BicycleShop;component/Resources/Images/icon.png"
                    Width="120"
                    Height="80"
                    Stretch="Uniform"
