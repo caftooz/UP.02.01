@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
@@ -117,7 +118,7 @@ internal static class Program
         Assert(Find<ComboBox>(productEditor, "CategoryComboBox").SelectedIndex >= 0, "Product category loaded");
         Capture(productEditor, output, "07-admin-product");
         productEditor.Close();
-        CheckProductChanges(window, product, output);
+        CheckProductChanges(window, output);
 
         Click(window, "OrdersButton");
         WaitForLayout(window);
@@ -132,11 +133,12 @@ internal static class Program
         Capture(orderEditor, output, "08-admin-order");
         orderEditor.Close();
         CheckOrderChanges(window, product, output);
+        CheckProductValidation(window, product);
         Logout(window, frame);
         window.Close();
     }
 
-    private static void CheckProductChanges(Window owner, Products referenced, string output)
+    private static void CheckProductChanges(Window owner, string output)
     {
         const string article = "QA-TEST";
         var created = RunModal(new ProductEditWindow(null), owner, modal =>
@@ -178,6 +180,10 @@ internal static class Program
             Assert(deleted && !context.Products.Any(row => row.Id == id), "Product CRUD through WPF");
         }
 
+    }
+
+    private static void CheckProductValidation(Window owner, Products referenced)
+    {
         RunModal(new ProductEditWindow(referenced), owner, modal =>
         {
             ReplyToPrompt(modal, "Предупреждение", 1, () => Click(modal, "DeleteButton"));
@@ -280,15 +286,32 @@ internal static class Program
     private static void ReplyToPrompt(Window owner, string title, int button, Action openPrompt)
     {
         var ownerHandle = new WindowInteropHelper(owner).Handle;
+        var processId = (uint)Process.GetCurrentProcess().Id;
         using (var handled = new ManualResetEventSlim())
         using (var timer = new Timer(_ =>
         {
             var prompt = FindWindow("#32770", title);
-            if (prompt == IntPtr.Zero || GetWindow(prompt, 4) != ownerHandle || handled.IsSet)
+            if (prompt == IntPtr.Zero || handled.IsSet)
             {
                 return;
             }
-            PostMessage(prompt, 0x0111, new IntPtr(button), IntPtr.Zero);
+            GetWindowThreadProcessId(prompt, out uint windowProcess);
+            if (windowProcess != processId)
+            {
+                return;
+            }
+            if (button == 1)
+            {
+                PostMessage(prompt, 0x0010, IntPtr.Zero, IntPtr.Zero);
+            }
+            else if (GetWindow(prompt, 4) == ownerHandle)
+            {
+                PostMessage(prompt, 0x0111, new IntPtr(button), IntPtr.Zero);
+            }
+            else
+            {
+                return;
+            }
             handled.Set();
         }, null, TimeSpan.FromMilliseconds(100), TimeSpan.FromMilliseconds(100)))
         {
@@ -325,6 +348,9 @@ internal static class Program
 
     [DllImport("user32.dll")]
     private static extern IntPtr GetWindow(IntPtr window, uint command);
+
+    [DllImport("user32.dll")]
+    private static extern uint GetWindowThreadProcessId(IntPtr window, out uint processId);
 
     [DllImport("user32.dll")]
     private static extern bool PostMessage(IntPtr window, uint message, IntPtr wParam, IntPtr lParam);
