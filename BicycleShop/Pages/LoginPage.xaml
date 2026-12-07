@@ -13,14 +13,20 @@
             HorizontalAlignment="Center" 
             VerticalAlignment="Center"
             Width="300">
-            
+
+            <Image Source="/Resources/Images/icon.png"
+                   Width="120"
+                   Height="80"
+                   Stretch="Uniform"
+                   Margin="10"/>
+
             <TextBlock Text="Логин"/>
             <TextBox x:Name="LoginTextBox"/>
             
             <TextBlock Text="Пароль"/>
             <PasswordBox x:Name="PasswordTextBox"/>
             
-            <Button x:Name="LoginButton" Content="Войти" Click="LoginButton_Click"/>
+            <Button x:Name="LoginButton" Content="Войти" Click="LoginButton_Click" Style="{StaticResource AccentButtonStyle}"/>
             <Button x:Name="GuestLoginButton" Content="Войти как гость" Click="GuestLoginButton_Click"/>
             
         </StackPanel>
