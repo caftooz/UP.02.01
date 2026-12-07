@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using System.Windows;
@@ -8,9 +9,18 @@ namespace BicycleShop.Views
 {
     public partial class ProductsPage : Page
     {
+        private List<Products> _allProducts = new List<Products>();
+
         public ProductsPage()
         {
             InitializeComponent();
+
+            FiltersPanel.Visibility = SessionService.CanFilterProducts ? Visibility.Visible : Visibility.Collapsed;
+
+            SearchTextBox.TextChanged += Filters_Changed;
+            SortComboBox.SelectionChanged += Filters_Changed;
+            FilterComboBox.SelectionChanged += Filters_Changed;
+
             LoadProducts();
         }
 
@@ -18,13 +28,15 @@ namespace BicycleShop.Views
         {
             try
             {
-                ProductListView.ItemsSource = Core.Context.Products
+                _allProducts = Core.Context.Products
                     .AsNoTracking()
                     .Include(p => p.Categories)
                     .Include(p => p.Manufacturers)
                     .Include(p => p.Suppliers)
                     .Include(p => p.Units)
                     .ToList();
+
+                ApplyFilters();
 
             }
             catch (Exception ex)
@@ -39,5 +51,93 @@ namespace BicycleShop.Views
                     MessageBoxImage.Error);
             }
         }
+        private void Filters_Changed(object sender, RoutedEventArgs e)
+        {
+            ApplyFilters();
+        }
+
+        private void ApplyFilters()
+        {
+            IEnumerable<Products> products = _allProducts;
+
+            if (SessionService.CanFilterProducts)
+            {
+                string[] words = SearchTextBox.Text.Split(
+                    new[] { ' ' },
+                    StringSplitOptions.RemoveEmptyEntries);
+
+                products = products.Where(p => MatchesSearch(p, words));
+
+                switch (FilterComboBox.SelectedIndex)
+                {
+                    case 1:
+                        products = products.Where(p =>
+                            p.Discount >= 0 && p.Discount < 12);
+                        break;
+
+                    case 2:
+                        products = products.Where(p =>
+                            p.Discount >= 12 && p.Discount < 19);
+                        break;
+
+                    case 3:
+                        products = products.Where(p =>
+                            p.Discount >= 19);
+                        break;
+                }
+
+                switch (SortComboBox.SelectedIndex)
+                {
+                    case 1:
+                        products = products.OrderBy(p => p.Price);
+                        break;
+
+                    case 2:
+                        products = products.OrderByDescending(p => p.Price);
+                        break;
+
+                    case 3:
+                        products = products.OrderBy(p => p.Quantity);
+                        break;
+
+                    case 4:
+                        products = products.OrderByDescending(p => p.Quantity);
+                        break;
+
+                    case 5:
+                        products = products.OrderBy(p => p.Discount);
+                        break;
+
+                    case 6:
+                        products = products.OrderByDescending(p => p.Discount);
+                        break;
+                }
+            }
+
+            var result = products.ToList();
+            ProductListView.ItemsSource = result;
+
+            ResultCountTextBlock.Text =
+                $"Найдено: {result.Count} из {_allProducts.Count}";
+        }
+
+        private bool MatchesSearch(Products product, string[] words)
+        {
+            string text = string.Join(" ",
+                product.Article,
+                product.Name,
+                product.Description,
+                product.Categories?.Name,
+                product.Manufacturers?.Name,
+                product.Suppliers?.Name,
+                product.Units?.Name);
+
+            return words.All(word =>
+                text.IndexOf(
+                    word,
+                    StringComparison.OrdinalIgnoreCase) >= 0);
+        }
+
+
     }
 }

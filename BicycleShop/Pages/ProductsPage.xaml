@@ -9,8 +9,56 @@
       Title="Каталог товаров">
 
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid x:Name="FiltersPanel">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+                <TextBlock Text="Поиск" Style="{StaticResource LabelTextBlockStyle}"/>
+                <TextBox x:Name="SearchTextBox"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Сортировка" Style="{StaticResource LabelTextBlockStyle}"/>
+                <ComboBox x:Name="SortComboBox" SelectedIndex="0">
+                    <ComboBoxItem Content="Без сортировки"/>
+                    <ComboBoxItem Content="Цена: по возрастанию"/>
+                    <ComboBoxItem Content="Цена: по убыванию"/>
+                    <ComboBoxItem Content="Количество: по возрастанию"/>
+                    <ComboBoxItem Content="Количество: по убыванию"/>
+                    <ComboBoxItem Content="Скидка: по возрастанию"/>
+                    <ComboBoxItem Content="Скидка: по убыванию"/>
+                </ComboBox>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Скидка" Style="{StaticResource LabelTextBlockStyle}"/>
+                <ComboBox x:Name="FilterComboBox" SelectedIndex="0">
+                    <ComboBoxItem Content="Все диапозоны"/>
+                    <ComboBoxItem Content="0-11.99%"/>
+                    <ComboBoxItem Content="12-18.99%"/>
+                    <ComboBoxItem Content="19% и более"/>
+                </ComboBox>
+            </StackPanel>
+
+            <TextBlock Grid.Row="1" x:Name="ResultCountTextBlock"/>
+
+        </Grid>
         
         <ListView x:Name="ProductListView"
+                  Grid.Row="1"
                   ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                   ScrollViewer.CanContentScroll="False"
                   HorizontalContentAlignment="Stretch">
