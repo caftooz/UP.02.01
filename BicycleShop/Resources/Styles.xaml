@@ -6,12 +6,16 @@
     <SolidColorBrush x:Key="AccentColor" Color="#4B0082"/>
     <SolidColorBrush x:Key="DiscountColor" Color="#483D8B"/>
 
+    <SolidColorBrush x:Key="ThemeForeground" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="DiscountForeground" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="OutOfStockColor" Color="#BDBDBD"/>
+
     <FontFamily x:Key="MainFont">Arial</FontFamily>
 
     <Style TargetType="Button">
 
         <Setter Property="Background" Value="{StaticResource SecondaryColor}"/>
-        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Foreground" Value="{StaticResource ThemeForeground}"/>
         <Setter Property="FontFamily" Value="{StaticResource MainFont}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Padding" Value="12,6"/>

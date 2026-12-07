@@ -6,7 +6,8 @@
         xmlns:local="clr-namespace:BicycleShop"
         Icon="/Resources/Images/icon.ico"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Авторизация" Height="690" Width="1000" MinHeight="420" MinWidth="720"
+        WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -44,7 +45,7 @@
 
                 <TextBlock x:Name="FullNameTextBlock"
                        VerticalAlignment="Center"
-                       Foreground="White"
+                       Foreground="{StaticResource ThemeForeground}"
                        Margin="10,0"/>
 
                 <Button x:Name="LogoutButton"
