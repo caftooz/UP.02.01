@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Mapping xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx" Space="C-S">
+        <EntityContainerMapping StorageEntityContainer="Хранилище BicycleShopModelContainer" CdmEntityContainer="BicycleShopEntities">
+          <EntitySetMapping Name="Categories">
+            <EntityTypeMapping TypeName="BicycleShopModel.Categories">
+              <MappingFragment StoreEntitySet="Categories">
+                <ScalarProperty Name="Id" ColumnName="Id"/>
+                <ScalarProperty Name="Name" ColumnName="Name"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Manufacturers">
+            <EntityTypeMapping TypeName="BicycleShopModel.Manufacturers">
+              <MappingFragment StoreEntitySet="Manufacturers">
+                <ScalarProperty Name="Id" ColumnName="Id"/>
+                <ScalarProperty Name="Name" ColumnName="Name"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrderProducts">
+            <EntityTypeMapping TypeName="BicycleShopModel.OrderProducts">
+              <MappingFragment StoreEntitySet="OrderProducts">
+                <ScalarProperty Name="OrderId" ColumnName="OrderId"/>
+                <ScalarProperty Name="ProductId" ColumnName="ProductId"/>
+                <ScalarProperty Name="Quantity" ColumnName="Quantity"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Orders">
+            <EntityTypeMapping TypeName="BicycleShopModel.Orders">
+              <MappingFragment StoreEntitySet="Orders">
+                <ScalarProperty Name="Id" ColumnName="Id"/>
+                <ScalarProperty Name="OrderDate" ColumnName="OrderDate"/>
+                <ScalarProperty Name="DeliveryDate" ColumnName="DeliveryDate"/>
+                <ScalarProperty Name="PickupPointId" ColumnName="PickupPointId"/>
+                <ScalarProperty Name="UserId" ColumnName="UserId"/>
+                <ScalarProperty Name="PickupCode" ColumnName="PickupCode"/>
+                <ScalarProperty Name="StatusId" ColumnName="StatusId"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrderStatuses">
+            <EntityTypeMapping TypeName="BicycleShopModel.OrderStatuses">
+              <MappingFragment StoreEntitySet="OrderStatuses">
+                <ScalarProperty Name="Id" ColumnName="Id"/>
+                <ScalarProperty Name="Name" ColumnName="Name"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PickupPoints">
+            <EntityTypeMapping TypeName="BicycleShopModel.PickupPoints">
+              <MappingFragment StoreEntitySet="PickupPoints">
+                <ScalarProperty Name="Id" ColumnName="Id"/>
+                <ScalarProperty Name="Address" ColumnName="Address"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Products">
+            <EntityTypeMapping TypeName="BicycleShopModel.Products">
+              <MappingFragment StoreEntitySet="Products">
+                <ScalarProperty Name="Id" ColumnName="Id"/>
+                <ScalarProperty Name="Article" ColumnName="Article"/>
+                <ScalarProperty Name="Name" ColumnName="Name"/>
+                <ScalarProperty Name="UnitId" ColumnName="UnitId"/>
+                <ScalarProperty Name="Price" ColumnName="Price"/>
+                <ScalarProperty Name="SupplierId" ColumnName="SupplierId"/>
+                <ScalarProperty Name="ManufacturerId" ColumnName="ManufacturerId"/>
+                <ScalarProperty Name="CategoryId" ColumnName="CategoryId"/>
+                <ScalarProperty Name="Discount" ColumnName="Discount"/>
+                <ScalarProperty Name="Quantity" ColumnName="Quantity"/>
+                <ScalarProperty Name="Description" ColumnName="Description"/>
+                <ScalarProperty Name="ImagePath" ColumnName="ImagePath"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Roles">
+            <EntityTypeMapping TypeName="BicycleShopModel.Roles">
+              <MappingFragment StoreEntitySet="Roles">
+                <ScalarProperty Name="Id" ColumnName="Id"/>
+                <ScalarProperty Name="Name" ColumnName="Name"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Suppliers">
+            <EntityTypeMapping TypeName="BicycleShopModel.Suppliers">
+              <MappingFragment StoreEntitySet="Suppliers">
+                <ScalarProperty Name="Id" ColumnName="Id"/>
+                <ScalarProperty Name="Name" ColumnName="Name"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="BicycleShopModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name"/>
+                <ScalarProperty Name="principal_id" ColumnName="principal_id"/>
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id"/>
+                <ScalarProperty Name="version" ColumnName="version"/>
+                <ScalarProperty Name="definition" ColumnName="definition"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Units">
+            <EntityTypeMapping TypeName="BicycleShopModel.Units">
+              <MappingFragment StoreEntitySet="Units">
+                <ScalarProperty Name="Id" ColumnName="Id"/>
+                <ScalarProperty Name="Name" ColumnName="Name"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Users">
+            <EntityTypeMapping TypeName="BicycleShopModel.Users">
+              <MappingFragment StoreEntitySet="Users">
+                <ScalarProperty Name="Id" ColumnName="Id"/>
+                <ScalarProperty Name="FullName" ColumnName="FullName"/>
+                <ScalarProperty Name="Login" ColumnName="Login"/>
+                <ScalarProperty Name="Password" ColumnName="Password"/>
+                <ScalarProperty Name="RoleId" ColumnName="RoleId"/>
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    

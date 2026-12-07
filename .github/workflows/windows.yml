@@ -1,0 +1,67 @@
+name: WPF build and smoke test
+
+on:
+  push:
+    branches: [bicycles, toys, materials]
+    paths:
+      - 'BicycleShop/**'
+      - 'db/schema.sql'
+      - 'verification/**'
+      - '.github/workflows/windows.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build WPF and verification projects
+        run: dotnet build verification/Verification.csproj -c Release
+      - name: Start LocalDB and run WPF smoke tests
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & sqllocaldb start MSSQLLocalDB
+          if ($LASTEXITCODE -ne 0) { throw 'LocalDB did not start' }
+          $connection = New-Object System.Data.SqlClient.SqlConnection 'Server=(localdb)\MSSQLLocalDB;Integrated Security=true;Connect Timeout=30;'
+          try {
+            $connection.Open()
+            $setup = Get-Content db/schema.sql -Raw -Encoding UTF8
+            foreach ($batch in [regex]::Split($setup, '(?m)^GO\s*$')) {
+              if ($batch.Trim()) {
+                $command = $connection.CreateCommand()
+                $command.CommandText = $batch
+                [void]$command.ExecuteNonQuery()
+                $command.Dispose()
+              }
+            }
+          } finally {
+            $connection.Dispose()
+          }
+          $output = Join-Path $PWD 'evidence'
+          New-Item -ItemType Directory $output -Force | Out-Null
+          $program = Join-Path $PWD 'verification/bin/Release/net48/Verification.exe'
+          $case = Join-Path $PWD 'verification/case.txt'
+          $logs = Join-Path $output 'results.txt'
+          $errors = Join-Path $output 'errors.txt'
+          $arguments = '"{0}" "{1}"' -f $case, $output
+          $process = Start-Process $program -ArgumentList $arguments -PassThru -RedirectStandardOutput $logs -RedirectStandardError $errors
+          if (!$process.WaitForExit(90000)) { $process.Kill(); throw 'WPF smoke tests timed out' }
+          Get-Content $logs, $errors -Encoding UTF8
+          if ($process.ExitCode -ne 0) { throw "WPF smoke tests failed ($($process.ExitCode))" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WPF-${{ github.ref_name }}
+          path: BicycleShop/bin/Release/net48
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Evidence-${{ github.ref_name }}
+          path: evidence

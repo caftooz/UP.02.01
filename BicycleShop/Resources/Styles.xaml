@@ -2,16 +2,20 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <SolidColorBrush x:Key="PrimaryColor" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="SecondaryColor" Color="#6A5ACD"/>
-    <SolidColorBrush x:Key="AccentColor" Color="#4B0082"/>
-    <SolidColorBrush x:Key="DiscountColor" Color="#483D8B"/>
+    <SolidColorBrush x:Key="SecondaryColor" Color="#F5DEB3"/>
+    <SolidColorBrush x:Key="AccentColor" Color="#DEB887"/>
+    <SolidColorBrush x:Key="DiscountColor" Color="#FFDEAD"/>
+
+    <SolidColorBrush x:Key="ThemeForeground" Color="#171717"/>
+    <SolidColorBrush x:Key="DiscountForeground" Color="#171717"/>
+    <SolidColorBrush x:Key="OutOfStockColor" Color="#ADD8E6"/>
 
     <FontFamily x:Key="MainFont">Arial</FontFamily>
 
     <Style TargetType="Button">
 
         <Setter Property="Background" Value="{StaticResource SecondaryColor}"/>
-        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Foreground" Value="{StaticResource ThemeForeground}"/>
         <Setter Property="FontFamily" Value="{StaticResource MainFont}"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Padding" Value="12,6"/>

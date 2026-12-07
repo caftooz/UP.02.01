@@ -41,7 +41,7 @@ namespace BicycleShop
 
             if (e.Content is Page page)
             {
-                Title = $"Bicycle Shop - {page.Title}";
+                Title = $"{ShopSettings.Name} — {page.Title}";
             }
         }
 

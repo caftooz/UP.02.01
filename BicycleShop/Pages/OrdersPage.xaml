@@ -1,4 +1,4 @@
-<Page x:Class="BicycleShop.Views.OrdersPage"
+﻿<Page x:Class="BicycleShop.Views.OrdersPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       Title="Заказы" Language="ru-RU">
@@ -34,7 +34,7 @@
                             </StackPanel>
                             <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1" Padding="8">
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="Дата доставки" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Дата выдачи" HorizontalAlignment="Center"/>
                                     <TextBlock Text="{Binding DeliveryDate, StringFormat={}{0:dd.MM.yyyy}}"
                                                HorizontalAlignment="Center" FontWeight="Bold"/>
                                 </StackPanel>

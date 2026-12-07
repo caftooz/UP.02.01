@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AppConfig>../BicycleShop/App.config</AppConfig>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../BicycleShop/BicycleShop.csproj" />
+  </ItemGroup>
+</Project>
