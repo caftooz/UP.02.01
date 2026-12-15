@@ -20,5 +20,20 @@
     <None Update="Model1.Context.tt" Generator="TextTemplatingFileGenerator" LastGenOutput="Model1.Context.cs" DependentUpon="Model1.edmx" />
     <None Update="Model1.tt" Generator="TextTemplatingFileGenerator" LastGenOutput="Model1.cs" DependentUpon="Model1.edmx" />
     <None Update="Model1.edmx.diagram" DependentUpon="Model1.edmx" />
+    <Compile Update="Categories.cs" DependentUpon="Model1.tt" />
+    <Compile Update="Manufacturers.cs" DependentUpon="Model1.tt" />
+    <Compile Update="OrderProducts.cs" DependentUpon="Model1.tt" />
+    <Compile Update="OrderStatuses.cs" DependentUpon="Model1.tt" />
+    <Compile Update="Orders.cs" DependentUpon="Model1.tt" />
+    <Compile Update="PickupPoints.cs" DependentUpon="Model1.tt" />
+    <Compile Update="Products.cs" DependentUpon="Model1.tt" />
+    <Compile Update="Roles.cs" DependentUpon="Model1.tt" />
+    <Compile Update="Suppliers.cs" DependentUpon="Model1.tt" />
+    <Compile Update="Units.cs" DependentUpon="Model1.tt" />
+    <Compile Update="Users.cs" DependentUpon="Model1.tt" />
+    <Compile Update="sysdiagrams.cs" DependentUpon="Model1.tt" />
+    <Compile Update="Model1.cs" DependentUpon="Model1.tt" />
+    <Compile Update="Model1.Context.cs" DependentUpon="Model1.Context.tt" />
+    <Compile Update="Model1.Designer.cs" DependentUpon="Model1.edmx" />
   </ItemGroup>
 </Project>
