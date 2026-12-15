@@ -19,3 +19,18 @@
 | [release/](release/) | Готовая сборка WPF-приложения для Windows |
 
 [Общий отчёт по практике](https://github.com/caftooz/UP.02.01/blob/main/docs/Смолин.pdf)
+
+## Запуск готового приложения
+
+1. Распакуйте архив из папки `release/` целиком.
+2. В SSMS подключитесь к `(localdb)\MSSQLLocalDB` с проверкой подлинности Windows.
+3. Если база `ToyShop` ещё не создана и не заполнена, выполните `schema.sql` из архива.
+4. Запустите EXE из папки `App/`. Библиотеки, конфигурацию и изображения оставьте рядом с приложением.
+
+Существующий архив содержит старую сборку `BicycleShop.exe`. Для получения актуального `ToyShop.exe` выполните на Windows с установленными .NET SDK и пакетом разработчика .NET Framework 4.8:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Build-Release.ps1
+```
+
+Скрипт предназначен только для сборки архива разработчиком и не входит в готовый релиз.
