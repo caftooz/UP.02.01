@@ -1,0 +1,188 @@
+﻿<Page x:Class="ToyShop.Views.ProductsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ToyShop.Views"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Language="ru-RU" Title="Каталог товаров">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid x:Name="FiltersPanel">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+                <TextBlock Text="Поиск" Style="{StaticResource LabelTextBlockStyle}"/>
+                <TextBox x:Name="SearchTextBox"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Сортировка" Style="{StaticResource LabelTextBlockStyle}"/>
+                <ComboBox x:Name="SortComboBox"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+                <TextBlock x:Name="FilterLabel" Text="Скидка" Style="{StaticResource LabelTextBlockStyle}"/>
+                <ComboBox x:Name="FilterComboBox"/>
+            </StackPanel>
+
+            <TextBlock Grid.Row="1" x:Name="ResultCountTextBlock"/>
+
+        </Grid>
+
+        <Button Grid.Row="1" HorizontalAlignment="Right" Style="{StaticResource AccentButtonStyle}" Content="Добавить товар" x:Name="AddProductButton" Click="AddProductButton_Click"/>
+
+        <ListView x:Name="ProductListView"
+                  Grid.Row="2"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                  ScrollViewer.CanContentScroll="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                  HorizontalContentAlignment="Stretch">
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+
+
+                    <Border BorderBrush="Black" BorderThickness="1"
+                            Padding="10" Margin="5" MouseLeftButtonUp="ProductCard_Click">
+
+                        <Border.Style>
+                            <Style TargetType="Border">
+
+                                <Setter Property="Background" Value="{StaticResource PrimaryColor}"/>
+
+                                <Style.Triggers>
+
+                                    <DataTrigger Binding="{Binding HasLargeDiscount}" Value="True">
+                                        <Setter Property="Background" Value="{StaticResource DiscountColor}"/>
+                                        <Setter Property="TextElement.Foreground" Value="{StaticResource DiscountForeground}"/>
+                                    </DataTrigger>
+
+                                    <DataTrigger Binding="{Binding IsOutOfStock}" Value="True">
+                                        <Setter Property="Background" Value="{StaticResource OutOfStockColor}"/>
+                                        <Setter Property="TextElement.Foreground" Value="Black"/>
+                                    </DataTrigger>
+
+                                </Style.Triggers>
+
+                            </Style>
+                        </Border.Style>
+
+                        <Grid>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="100"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Image Source="{Binding ImagePath, Converter={StaticResource ImagePathConverter}, Mode=OneWay}" Width="140" Height="120" Stretch="Uniform"/>
+
+                            <StackPanel Grid.Column="1">
+
+                                <TextBlock TextWrapping="Wrap">
+                                    <Run Text="{Binding Categories.Name, Mode=OneWay}"/>
+                                    <Run Text=" | "/>
+                                    <Run Text="{Binding Name, Mode=OneWay}"/>
+                                </TextBlock>
+                                
+                                <TextBlock Text="{Binding Description}" TextWrapping="Wrap"/>
+                                
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Производитель: "/>
+                                    <TextBlock Text="{Binding Manufacturers.Name}"/>
+                                </StackPanel>
+                                
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Поставщик: "/>
+                                    <TextBlock Text="{Binding Suppliers.Name}"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Цена: "/>
+                                    <StackPanel Orientation="Horizontal" Background="White">
+                                        <TextBlock Text="{Binding Price, StringFormat={}{0:N2} ₽}">
+
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                                                <Setter Property="Foreground" Value="Black"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasDiscount}"
+                                                            Value="True">
+                                                        <Setter Property="Foreground" Value="Red"/>
+                                                        <Setter Property="TextDecorations"
+                                                            Value="Strikethrough"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+
+                                            </Style>
+                                        </TextBlock.Style>
+
+                                    </TextBlock>
+
+                                    <TextBlock Text="{Binding FinalPrice, StringFormat={}{0:N2} ₽}"
+                                           Margin="10,0,0,0" Foreground="Black">
+
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock"
+                                                BasedOn="{StaticResource {x:Type TextBlock}}">
+
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasDiscount}"
+                                                            Value="True">
+                                                        <Setter Property="Visibility"
+                                                            Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+
+                                            </Style>
+                                        </TextBlock.Style>
+
+                                    </TextBlock>
+
+                                </StackPanel>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Единица измерения: "/>
+                                    <TextBlock Text="{Binding Units.Name}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Количество на складе: "/>
+                                    <TextBlock Text="{Binding Quantity}"/>
+                                </StackPanel>
+                                
+                            </StackPanel>
+
+                            <TextBlock Grid.Column="2" Text="{Binding Discount, StringFormat={}{0:0.##} %}" 
+                                       HorizontalAlignment="Center" 
+                                       VerticalAlignment="Center"/>
+
+                        </Grid>
+
+
+                    </Border>
+
+                </DataTemplate>
+            </ListView.ItemTemplate>
+            
+        </ListView>
+        
+    </Grid>
+</Page>
