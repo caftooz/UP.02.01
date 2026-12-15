@@ -1,0 +1,67 @@
+﻿<Window x:Class="BuildingMaterialsShop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BuildingMaterialsShop"
+        Icon="/BuildingMaterialsShop;component/Resources/Images/icon.ico"
+        mc:Ignorable="d"
+        Title="Авторизация" Height="690" Width="1000" MinHeight="420" MinWidth="720"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel x:Name="NavigationPanel"
+                   LastChildFill="False"
+                   Background="{StaticResource SecondaryColor}"
+                   Visibility="Collapsed">
+            
+            <StackPanel DockPanel.Dock="Left"
+                    Orientation="Horizontal">
+
+                <Image Source="/BuildingMaterialsShop;component/Resources/Images/icon.png"
+                       Width="40"
+                       Height="40"
+                       Stretch="Uniform"
+                       Margin="10"/>
+
+                <Button x:Name="ProductsButton"
+                    Content="Товары"
+                    Click="ProductsButton_Click"
+                        Style="{StaticResource AccentButtonStyle}"/>
+
+                <Button x:Name="OrdersButton"
+                    Content="Заказы"
+                    Click="OrdersButton_Click"
+                    Style="{StaticResource AccentButtonStyle}"/>
+
+            </StackPanel>
+
+            <StackPanel DockPanel.Dock="Right"
+                    Orientation="Horizontal">
+
+                <TextBlock x:Name="FullNameTextBlock"
+                       VerticalAlignment="Center"
+                       Foreground="{StaticResource ThemeForeground}"
+                       Margin="10,0"/>
+
+                <Button x:Name="LogoutButton"
+                    Content="Выйти"
+                    Click="LogoutButton_Click"
+                    Style="{StaticResource AccentButtonStyle}"/>
+
+            </StackPanel>
+
+        </DockPanel>
+        
+        <Frame x:Name="MainFrame"
+               Grid.Row="1"
+               JournalOwnership="OwnsJournal"
+               NavigationUIVisibility="Hidden"
+               Navigated="MainFrame_Navigated"/>
+
+    </Grid>
+</Window>
